@@ -798,7 +798,8 @@ namespace BardSongTracker.Windows
         private void DrawOpeners()
         {
             Checkbox("Show the opener practice strip", configuration.ShowOpenerOverlay, value => configuration.ShowOpenerOverlay = value);
-            ImGui.TextWrapped("The strip follows your current job. Press the highlighted action. A correct press turns the icon green and moves on. A different combat action counts as a miss and stays on that step. A tincture or Peloton can be skipped. The score clears a moment after combat ends, or when you press Reset.");
+            Checkbox("Count tinctures", configuration.CountOpenerTinctures, value => configuration.CountOpenerTinctures = value);
+            ImGui.TextWrapped("The strip follows your current job. Press the highlighted action. A correct press turns the icon green and moves on. A different combat action counts as a miss and stays on that step. Count tinctures keeps the potion in the opener, and it has to be pressed. Turn it off and the tincture is left out. Peloton can still be skipped. The score clears a moment after combat ends, or when you press Reset.");
             ImGui.Spacing();
             var scale = configuration.OpenerScale;
             LabeledSlider("Strip scale", "##opener-scale", ref scale, 0.7f, 2.2f, "%.1f", value =>
@@ -816,13 +817,36 @@ namespace BardSongTracker.Windows
                 return;
             }
 
-            var done = score!.Index >= opener.Steps.Length;
+            var variants = OpenerCatalog.Variants(opener.JobId);
+            if (variants.Length > 1)
+            {
+                var labels = new string[variants.Length];
+                var selected = 0;
+                var currentId = configuration.OpenerVariantFor(opener.JobId);
+                for (var i = 0; i < variants.Length; i++)
+                {
+                    labels[i] = OpenerCatalog.VariantLabel(variants[i]);
+                    if (variants[i].Id == currentId)
+                        selected = i;
+                }
+
+                if (ImGui.Combo("Opener", ref selected, labels, labels.Length))
+                    configuration.SetOpenerVariant(opener.Abbreviation, variants[selected].Id);
+            }
+            else
+            {
+                ImGui.TextDisabled("This job has no separate opener for Futures Rewritten or Dancing Mad.");
+            }
+
+            ImGui.Spacing();
+            var steps = score!.Steps;
+            var done = score.Index >= steps.Length;
             ImGui.Text(opener.JobName + " — " + opener.Title);
             ImGui.TextColored(
                 score.Misses == 0 ? new Vector4(0.55f, 0.9f, 0.62f, 1f) : new Vector4(1f, 0.72f, 0.45f, 1f),
                 done
                     ? $"Opener complete. Hits {score.Hits}. Misses {score.Misses}."
-                    : $"Step {score.Index + 1} of {opener.Steps.Length}: {opener.Steps[score.Index].Name}. Hits {score.Hits}. Misses {score.Misses}.");
+                    : $"Step {score.Index + 1} of {steps.Length}: {steps[score.Index].Name}. Hits {score.Hits}. Misses {score.Misses}.");
             if (score.Listening == false)
                 ImGui.TextDisabled("Action reading is not available in this client, so the strip can be read but not scored.");
             ImGui.Spacing();
@@ -832,9 +856,9 @@ namespace BardSongTracker.Windows
             ImGui.Spacing();
             if (ImGui.BeginChild("bst-opener-order", new Vector2(0f, 0f), false))
             {
-                for (var i = 0; i < opener.Steps.Length; i++)
+                for (var i = 0; i < steps.Length; i++)
                 {
-                    var step = opener.Steps[i];
+                    var step = steps[i];
                     var line = $"{i + 1}. {step.Name}";
                     if (i < score.Index)
                         ImGui.TextColored(new Vector4(0.55f, 0.9f, 0.62f, 1f), line);

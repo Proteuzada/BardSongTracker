@@ -59,26 +59,32 @@ namespace BardSongTracker.Windows
         {
             var score = practice.Copy();
             var opener = score.Opener;
-            if (opener == null || opener.Steps.Length == 0)
+            var steps = score.Steps;
+            if (opener == null || steps.Length == 0)
                 return;
 
             var scale = Math.Clamp(configuration.OpenerScale, 0.7f, 2.2f);
             var icon = 42f * scale;
             var gap = 6f * scale;
             const int window = 9;
-            var done = score.Index >= opener.Steps.Length;
-            var current = done ? opener.Steps.Length - 1 : score.Index;
+            var done = score.Index >= steps.Length;
+            var current = done ? steps.Length - 1 : score.Index;
             var start = Math.Max(0, current - 1);
-            var shown = Math.Min(window, opener.Steps.Length - start);
+            var shown = Math.Min(window, steps.Length - start);
             var rowWidth = shown * icon + Math.Max(0, shown - 1) * gap;
-            var name = done ? "Opener complete" : opener.Steps[score.Index].Name;
+            var name = done ? "Opener complete" : steps[score.Index].Name;
             var title = opener.JobName + "  ·  " + opener.Title;
             var scoreLine = done
                 ? $"Hits {score.Hits}    Misses {score.Misses}"
-                : $"Step {score.Index + 1} / {opener.Steps.Length}    Hits {score.Hits}    Misses {score.Misses}";
+                : $"Step {score.Index + 1} / {steps.Length}    Hits {score.Hits}    Misses {score.Misses}";
+            var potLabel = configuration.CountOpenerTinctures ? "Tincture" : "No tincture";
+            var potWidth = ImGui.CalcTextSize(potLabel).X + 16f;
+            var resetWidth = ImGui.CalcTextSize("Reset").X + 16f;
 
             var pad = 12f;
-            var textWidth = Math.Max(ImGui.CalcTextSize(title).X, Math.Max(ImGui.CalcTextSize(name).X, ImGui.CalcTextSize(scoreLine).X));
+            var textWidth = Math.Max(
+                ImGui.CalcTextSize(title).X + 12f + potWidth + resetWidth,
+                Math.Max(ImGui.CalcTextSize(name).X, ImGui.CalcTextSize(scoreLine).X));
             var width = Math.Max(rowWidth, textWidth) + pad * 2f;
             var height = pad + ImGui.GetTextLineHeight() * 2f + 8f + icon + 8f + ImGui.GetTextLineHeight() + pad;
             if (!score.Listening)
@@ -102,7 +108,7 @@ namespace BardSongTracker.Windows
             for (var i = 0; i < shown; i++)
             {
                 var stepIndex = start + i;
-                var step = opener.Steps[stepIndex];
+                var step = steps[stepIndex];
                 var iconId = stepIndex == score.Index && score.CurrentIcon != 0 ? score.CurrentIcon : step.IconAction;
                 var slot = cursor + new Vector2(i * (icon + gap), 0f);
                 DrawIcon(drawList, slot, icon, iconId);
@@ -121,7 +127,19 @@ namespace BardSongTracker.Windows
             drawList.AddText(cursor, ImGui.ColorConvertFloat4ToU32(nameColor), name);
 
             ImGui.Dummy(new Vector2(width, height));
-            ImGui.SetCursorScreenPos(origin + new Vector2(width - pad - 64f, pad));
+            ImGui.SetCursorScreenPos(origin + new Vector2(width - pad - resetWidth - 6f - potWidth, pad));
+            var potOn = configuration.CountOpenerTinctures;
+            if (potOn)
+                ImGui.PushStyleColor(ImGuiCol.Button, new Vector4(0.22f, 0.42f, 0.26f, 1f));
+            if (ImGui.SmallButton(potLabel))
+            {
+                configuration.CountOpenerTinctures = !potOn;
+                configuration.Save();
+            }
+
+            if (potOn)
+                ImGui.PopStyleColor();
+            ImGui.SameLine(0f, 6f);
             if (ImGui.SmallButton("Reset"))
                 practice.Reset();
 

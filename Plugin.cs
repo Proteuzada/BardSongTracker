@@ -155,7 +155,7 @@ namespace BardSongTracker
                 Mudra.HotkeysSuspended = ConfigWindow.IsCapturingMudraKey;
                 var localPlayer = ObjectTable.LocalPlayer;
                 Mudra.Tick(localPlayer, Configuration);
-                Openers.Tick(localPlayer);
+                Openers.Tick(localPlayer, Configuration);
                 if (localPlayer == null)
                 {
                     SongTracker.Update(null);

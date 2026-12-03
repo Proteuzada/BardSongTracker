@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 namespace BardSongTracker.Openers
 {
     internal enum StepKind : byte
@@ -26,10 +28,16 @@ namespace BardSongTracker.Openers
     internal sealed class JobOpener
     {
         public JobOpener(uint jobId, string abbreviation, string jobName, string title, OpenerStep[] steps)
+            : this(jobId, abbreviation, jobName, "standard", title, steps)
+        {
+        }
+
+        public JobOpener(uint jobId, string abbreviation, string jobName, string id, string title, OpenerStep[] steps)
         {
             JobId = jobId;
             Abbreviation = abbreviation;
             JobName = jobName;
+            Id = id;
             Title = title;
             Steps = steps;
         }
@@ -37,6 +45,7 @@ namespace BardSongTracker.Openers
         public uint JobId { get; }
         public string Abbreviation { get; }
         public string JobName { get; }
+        public string Id { get; }
         public string Title { get; }
         public OpenerStep[] Steps { get; }
     }
@@ -648,27 +657,287 @@ namespace BardSongTracker.Openers
                 new(StepKind.Action, "Claw Motif", 34666u, 34666u),
                 new(StepKind.Action, "Clawed Muse", 34672u, 34672u),
             }),
+            new(22, "DRG", "Dragoon", "fru", "Futures Rewritten", new OpenerStep[]
+            {
+                new(StepKind.Action, "True Thrust", 75u, 75u),
+                new(StepKind.Action, "High Jump", 16478u, 16478u),
+                new(StepKind.Action, "Spiral Blow", 36955u, 36955u),
+                new(StepKind.Potion, "Tincture of Strength", PotionIcon),
+                new(StepKind.Action, "Chaotic Spring", 25772u, 25772u),
+                new(StepKind.Action, "Battle Litany", 3557u, 3557u),
+                new(StepKind.Action, "Wheeling Thrust", 3556u, 3556u),
+                new(StepKind.Action, "Drakesbane", 36952u, 36952u),
+                new(StepKind.Action, "Lance Charge", 85u, 85u),
+                new(StepKind.Action, "Geirskogul", 3555u, 3555u),
+                new(StepKind.Action, "Raiden Thrust", 16479u, 16479u),
+                new(StepKind.Action, "Dragonfire Dive", 96u, 96u),
+                new(StepKind.Action, "Mirage Dive", 7399u, 7399u),
+                new(StepKind.Action, "Lance Barrage", 36954u, 36954u),
+                new(StepKind.Action, "Life Surge", 83u, 83u),
+                new(StepKind.Action, "Nastrond", 7400u, 7400u),
+                new(StepKind.Action, "Heavens Thrust", 25771u, 25771u),
+                new(StepKind.Action, "Stardiver", 16480u, 16480u),
+                new(StepKind.Action, "Fang And Claw", 3554u, 3554u),
+                new(StepKind.Action, "Starcross", 36956u, 36956u),
+                new(StepKind.Action, "Life Surge", 83u, 83u),
+                new(StepKind.Action, "Drakesbane", 36952u, 36952u),
+                new(StepKind.Action, "Rise Of The Dragon", 36953u, 36953u),
+                new(StepKind.Action, "Raiden Thrust", 16479u, 16479u),
+                new(StepKind.Action, "Wyrmwind Thrust", 25773u, 25773u),
+                new(StepKind.Action, "Lance Charge", 85u, 85u),
+                new(StepKind.Action, "Heavens Thrust", 25771u, 25771u),
+                new(StepKind.Action, "High Jump", 16478u, 16478u),
+                new(StepKind.Action, "Mirage Dive", 7399u, 7399u),
+                new(StepKind.Action, "Fang And Claw", 3554u, 3554u),
+            }),
+            new(22, "DRG", "Dragoon", "dmu", "Dancing Mad", new OpenerStep[]
+            {
+                new(StepKind.Action, "Lance Charge", 85u, 85u),
+                new(StepKind.Action, "Battle Litany", 3557u, 3557u),
+                new(StepKind.Action, "True Thrust", 75u, 75u),
+                new(StepKind.Potion, "Tincture of Strength", PotionIcon),
+                new(StepKind.Action, "Geirskogul", 3555u, 3555u),
+                new(StepKind.Action, "Spiral Blow", 36955u, 36955u),
+                new(StepKind.Action, "High Jump", 16478u, 16478u),
+                new(StepKind.Action, "Nastrond", 7400u, 7400u),
+                new(StepKind.Action, "Chaotic Spring", 25772u, 25772u),
+                new(StepKind.Action, "Dragonfire Dive", 96u, 96u),
+                new(StepKind.Action, "Mirage Dive", 7399u, 7399u),
+                new(StepKind.Action, "Wheeling Thrust", 3556u, 3556u),
+                new(StepKind.Action, "Life Surge", 83u, 83u),
+                new(StepKind.Action, "Rise Of The Dragon", 36953u, 36953u),
+                new(StepKind.Action, "Drakesbane", 36952u, 36952u),
+                new(StepKind.Action, "Stardiver", 16480u, 16480u),
+                new(StepKind.Action, "Raiden Thrust", 16479u, 16479u),
+                new(StepKind.Action, "Starcross", 36956u, 36956u),
+                new(StepKind.Action, "Lance Barrage", 36954u, 36954u),
+                new(StepKind.Action, "Life Surge", 83u, 83u),
+                new(StepKind.Action, "Heavens Thrust", 25771u, 25771u),
+                new(StepKind.Action, "Fang And Claw", 3554u, 3554u),
+                new(StepKind.Action, "Drakesbane", 36952u, 36952u),
+                new(StepKind.Action, "Raiden Thrust", 16479u, 16479u),
+                new(StepKind.Action, "Wyrmwind Thrust", 25773u, 25773u),
+            }),
+            new(20, "MNK", "Monk", "dmu", "Dancing Mad", new OpenerStep[]
+            {
+                new(StepKind.Action, "Forbidden Meditation", 36942u, 36942u),
+                new(StepKind.Action, "Form Shift", 4262u, 4262u),
+                new(StepKind.Action, "Riddle Of Wind", 25766u, 25766u),
+                new(StepKind.Action, "Dragon Kick", 74u, 74u),
+                new(StepKind.Potion, "Tincture of Strength", PotionIcon),
+                new(StepKind.Action, "Brotherhood", 7396u, 7396u),
+                new(StepKind.Action, "Riddle Of Fire", 7395u, 7395u),
+                new(StepKind.Action, "Fires Reply", 36950u, 36950u),
+                new(StepKind.Action, "Perfect Balance", 69u, 69u),
+                new(StepKind.Action, "The Forbidden Chakra", 3547u, 3547u),
+                new(StepKind.Action, "Winds Reply", 36949u, 36949u),
+                new(StepKind.Action, "Leaping Opo", 36945u, 36945u),
+                new(StepKind.Action, "Dragon Kick", 74u, 74u),
+                new(StepKind.Action, "Leaping Opo", 36945u, 36945u),
+                new(StepKind.Action, "Elixir Burst", 36948u, 36948u),
+                new(StepKind.Action, "Dragon Kick", 74u, 74u),
+                new(StepKind.Action, "Perfect Balance", 69u, 69u),
+                new(StepKind.Action, "Leaping Opo", 36945u, 36945u),
+                new(StepKind.Action, "Dragon Kick", 74u, 74u),
+                new(StepKind.Action, "Leaping Opo", 36945u, 36945u),
+                new(StepKind.Action, "Elixir Burst", 36948u, 36948u),
+                new(StepKind.Action, "Dragon Kick", 74u, 74u),
+            }),
+            new(34, "SAM", "Samurai", "fru", "Futures Rewritten", new OpenerStep[]
+            {
+                new(StepKind.Action, "Meikyo Shisui", 7499u, 7499u),
+                new(StepKind.Action, "True North", 7546u, 7546u),
+                new(StepKind.Action, "Gekko", 7481u, 7481u),
+                new(StepKind.Potion, "Tincture of Strength", PotionIcon),
+                new(StepKind.Action, "Kasha", 7482u, 7482u),
+                new(StepKind.Action, "Ikishoten", 16482u, 16482u),
+                new(StepKind.Action, "Yukikaze", 7480u, 7480u),
+                new(StepKind.Action, "Tendo Setsugekka", 36966u, 36966u),
+                new(StepKind.Action, "Senei", 16481u, 16481u),
+                new(StepKind.Action, "Tendo Kaeshi Setsugekka", 36968u, 36968u),
+                new(StepKind.Action, "Zanshin", 36964u, 36964u),
+                new(StepKind.Action, "Ogi Namikiri", 25781u, 25781u),
+                new(StepKind.Action, "Kaeshi Namikiri", 25782u, 25782u),
+                new(StepKind.Action, "Gyofu", 36963u, 36963u),
+                new(StepKind.Action, "Yukikaze", 7480u, 7480u),
+                new(StepKind.Action, "Meikyo Shisui", 7499u, 7499u),
+                new(StepKind.Action, "Gekko", 7481u, 7481u),
+                new(StepKind.Action, "Shinten", 7490u, 7490u),
+                new(StepKind.Action, "Kasha", 7482u, 7482u),
+                new(StepKind.Action, "Shinten", 7490u, 7490u),
+                new(StepKind.Action, "Tendo Setsugekka", 36966u, 36966u),
+                new(StepKind.Action, "Shoha", 16487u, 16487u),
+                new(StepKind.Action, "Tendo Kaeshi Setsugekka", 36968u, 36968u),
+                new(StepKind.Action, "Kasha", 7482u, 7482u),
+                new(StepKind.Action, "Gyofu", 36963u, 36963u),
+                new(StepKind.Action, "Yukikaze", 7480u, 7480u),
+            }),
+            new(39, "RPR", "Reaper", "dmu", "Dancing Mad", new OpenerStep[]
+            {
+                new(StepKind.Action, "Soul Slice", 24380u, 24380u),
+                new(StepKind.Action, "Arcane Circle", 24405u, 24405u),
+                new(StepKind.Action, "Shadow Of Death", 24378u, 24378u),
+                new(StepKind.Potion, "Tincture of Strength", PotionIcon),
+                new(StepKind.Action, "Gluttony", 24393u, 24393u),
+                new(StepKind.Action, "Executioners Gallows / Executioners Gibbet", 36971u, 36971u, 36970u),
+                new(StepKind.Action, "Executioners Gibbet / Executioners Gallows", 36970u, 36970u, 36971u),
+                new(StepKind.Action, "Plentiful Harvest", 24385u, 24385u),
+                new(StepKind.Action, "Enshroud", 24394u, 24394u),
+                new(StepKind.Action, "Void Reaping", 24395u, 24395u),
+                new(StepKind.Action, "Sacrificium", 36969u, 36969u),
+                new(StepKind.Action, "Cross Reaping", 24396u, 24396u),
+                new(StepKind.Action, "Lemures Slice", 24399u, 24399u),
+                new(StepKind.Action, "Void Reaping", 24395u, 24395u),
+                new(StepKind.Action, "Cross Reaping", 24396u, 24396u),
+                new(StepKind.Action, "Lemures Slice", 24399u, 24399u),
+                new(StepKind.Action, "Communio", 24398u, 24398u),
+                new(StepKind.Action, "Perfectio", 36973u, 36973u),
+                new(StepKind.Action, "Soul Slice", 24380u, 24380u),
+                new(StepKind.Action, "Unveiled Gallows / Unveiled Gibbet", 24391u, 24391u, 24390u),
+                new(StepKind.Action, "Gallows / Gibbet", 24383u, 24383u, 24382u),
+                new(StepKind.Action, "Shadow Of Death", 24378u, 24378u),
+                new(StepKind.Action, "Slice", 24373u, 24373u),
+            }),
+            new(41, "VPR", "Viper", "fru", "Futures Rewritten", new OpenerStep[]
+            {
+                new(StepKind.Action, "Vicewinder", 34620u, 34620u),
+                new(StepKind.Action, "Serpents Ire", 34647u, 34647u),
+                new(StepKind.Potion, "Tincture of Dexterity", PotionIcon),
+                new(StepKind.Action, "Swiftskins Coil", 34622u, 34622u),
+                new(StepKind.Action, "Twinblood Bite", 34637u, 34637u),
+                new(StepKind.Action, "Twinfang Bite", 34636u, 34636u),
+                new(StepKind.Action, "Hunters Coil", 34621u, 34621u),
+                new(StepKind.Action, "Twinfang Bite", 34636u, 34636u),
+                new(StepKind.Action, "Twinblood Bite", 34637u, 34637u),
+                new(StepKind.Action, "Reawaken", 34626u, 34626u),
+                new(StepKind.Action, "First Generation", 34627u, 34627u),
+                new(StepKind.Action, "First Legacy", 34640u, 34640u),
+                new(StepKind.Action, "Second Generation", 34628u, 34628u),
+                new(StepKind.Action, "Second Legacy", 34641u, 34641u),
+                new(StepKind.Action, "Third Generation", 34629u, 34629u),
+                new(StepKind.Action, "Third Legacy", 34642u, 34642u),
+                new(StepKind.Action, "Fourth Generation", 34630u, 34630u),
+                new(StepKind.Action, "Fourth Legacy", 34643u, 34643u),
+                new(StepKind.Action, "Ouroboros", 34631u, 34631u),
+                new(StepKind.Action, "Uncoiled Fury", 34633u, 34633u),
+                new(StepKind.Action, "Uncoiled Twinfang", 34644u, 34644u),
+                new(StepKind.Action, "Uncoiled Twinblood", 34645u, 34645u),
+                new(StepKind.Action, "Uncoiled Fury", 34633u, 34633u),
+                new(StepKind.Action, "Uncoiled Twinfang", 34644u, 34644u),
+                new(StepKind.Action, "Uncoiled Twinblood", 34645u, 34645u),
+                new(StepKind.Action, "Vicewinder", 34620u, 34620u),
+                new(StepKind.Action, "Hunters Coil", 34621u, 34621u),
+                new(StepKind.Action, "Twinfang Bite", 34636u, 34636u),
+                new(StepKind.Action, "Twinblood Bite", 34637u, 34637u),
+                new(StepKind.Action, "Swiftskins Coil", 34622u, 34622u),
+                new(StepKind.Action, "Twinblood Bite", 34637u, 34637u),
+                new(StepKind.Action, "Twinfang Bite", 34636u, 34636u),
+            }),
+            new(41, "VPR", "Viper", "dmu", "Dancing Mad", new OpenerStep[]
+            {
+                new(StepKind.Action, "Vicewinder", 34620u, 34620u),
+                new(StepKind.Action, "Serpents Ire", 34647u, 34647u),
+                new(StepKind.Action, "Hunters Coil", 34621u, 34621u),
+                new(StepKind.Potion, "Tincture of Dexterity", PotionIcon),
+                new(StepKind.Action, "Twinfang Bite", 34636u, 34636u),
+                new(StepKind.Action, "Twinblood Bite", 34637u, 34637u),
+                new(StepKind.Action, "Swiftskins Coil", 34622u, 34622u),
+                new(StepKind.Action, "Twinblood Bite", 34637u, 34637u),
+                new(StepKind.Action, "Twinfang Bite", 34636u, 34636u),
+                new(StepKind.Action, "Reawaken", 34626u, 34626u),
+                new(StepKind.Action, "First Generation", 34627u, 34627u),
+                new(StepKind.Action, "First Legacy", 34640u, 34640u),
+                new(StepKind.Action, "Second Generation", 34628u, 34628u),
+                new(StepKind.Action, "Second Legacy", 34641u, 34641u),
+                new(StepKind.Action, "Third Generation", 34629u, 34629u),
+                new(StepKind.Action, "Third Legacy", 34642u, 34642u),
+                new(StepKind.Action, "Fourth Generation", 34630u, 34630u),
+                new(StepKind.Action, "Fourth Legacy", 34643u, 34643u),
+                new(StepKind.Action, "Ouroboros", 34631u, 34631u),
+                new(StepKind.Action, "Uncoiled Fury", 34633u, 34633u),
+                new(StepKind.Action, "Uncoiled Twinfang", 34644u, 34644u),
+                new(StepKind.Action, "Uncoiled Twinblood", 34645u, 34645u),
+                new(StepKind.Action, "Vicewinder", 34620u, 34620u),
+                new(StepKind.Action, "Swiftskins Coil / Hunters Coil", 34622u, 34622u, 34621u),
+                new(StepKind.Action, "Twinblood Bite / Twinfang Bite", 34637u, 34637u, 34636u),
+                new(StepKind.Action, "Twinfang Bite / Twinblood Bite", 34636u, 34636u, 34637u),
+                new(StepKind.Action, "Hunters Coil / Swiftskins Coil", 34621u, 34621u, 34622u),
+                new(StepKind.Action, "Twinfang Bite / Twinblood Bite", 34636u, 34636u, 34637u),
+                new(StepKind.Action, "Twinblood Bite / Twinfang Bite", 34637u, 34637u, 34636u),
+                new(StepKind.Action, "Uncoiled Fury", 34633u, 34633u),
+                new(StepKind.Action, "Uncoiled Twinfang", 34644u, 34644u),
+                new(StepKind.Action, "Uncoiled Twinblood", 34645u, 34645u),
+                new(StepKind.Action, "Uncoiled Fury", 34633u, 34633u),
+                new(StepKind.Action, "Uncoiled Twinfang", 34644u, 34644u),
+                new(StepKind.Action, "Uncoiled Twinblood", 34645u, 34645u),
+            }),
         };
 
-        public static JobOpener? ForJob(uint jobId)
+        public static JobOpener? ForJob(uint jobId) => ForVariant(jobId, "standard");
+
+        public static JobOpener? ForVariant(uint jobId, string variantId)
         {
+            JobOpener? standard = null;
+            foreach (var opener in All)
+            {
+                if (opener.JobId != jobId)
+                    continue;
+                if (opener.Id == variantId)
+                    return opener;
+                if (opener.Id == "standard")
+                    standard = opener;
+            }
+
+            return standard;
+        }
+
+        public static bool HasVariant(uint jobId, string variantId)
+        {
+            foreach (var opener in All)
+            {
+                if (opener.JobId == jobId && opener.Id == variantId)
+                    return true;
+            }
+
+            return false;
+        }
+
+        public static JobOpener[] Variants(uint jobId)
+        {
+            var found = new List<JobOpener>();
             foreach (var opener in All)
             {
                 if (opener.JobId == jobId)
-                    return opener;
+                    found.Add(opener);
             }
 
-            return null;
+            found.Sort((left, right) => Rank(left.Id).CompareTo(Rank(right.Id)));
+            return found.ToArray();
         }
+
+        public static string VariantLabel(JobOpener opener) =>
+            opener.Id == "standard" ? "Standard" : opener.Title;
+
+        private static int Rank(string id) => id switch
+        {
+            "standard" => 0,
+            "fru" => 1,
+            "dmu" => 2,
+            _ => 9,
+        };
 
         public static string? SelfCheck()
         {
-            if (All.Length != 21)
-                return "Expected one opener for each combat job.";
+            var standards = 0;
+            var seen = new HashSet<string>();
             foreach (var opener in All)
             {
+                if (opener.Id == "standard")
+                    standards++;
+                if (!seen.Add(opener.Abbreviation + ":" + opener.Id))
+                    return "Duplicate opener " + opener.Abbreviation + " " + opener.Id;
                 if (opener.Steps.Length < 8)
-                    return opener.Abbreviation + " opener is too short.";
+                    return opener.Abbreviation + " " + opener.Id + " opener is too short.";
                 foreach (var step in opener.Steps)
                 {
                     if (step.Kind != StepKind.Potion && step.Ids.Length == 0)
@@ -676,6 +945,19 @@ namespace BardSongTracker.Openers
                     if (step.Name.Length == 0)
                         return opener.Abbreviation + " has a step with no name.";
                 }
+            }
+
+            if (standards != 21)
+                return "Expected one standard opener for each combat job.";
+
+            string[] required =
+            {
+                "DRG:fru", "DRG:dmu", "MNK:dmu", "SAM:fru", "RPR:dmu", "VPR:fru", "VPR:dmu",
+            };
+            foreach (var key in required)
+            {
+                if (!seen.Contains(key))
+                    return "Missing ultimate opener " + key;
             }
 
             return null;

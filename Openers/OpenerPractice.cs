@@ -12,7 +12,8 @@ namespace BardSongTracker.Openers
 {
     /// <summary>
     /// Watches the actions the player sends and scores them against the job opener.
-    /// A tincture or Peloton can be skipped. Every other combat action is a hit or a miss.
+    /// Peloton can be skipped. A tincture is a required step while Count tinctures is on,
+    /// and it is left out of the strip while that option is off.
     /// </summary>
     internal sealed unsafe class OpenerPractice : IDisposable
     {
@@ -39,7 +40,10 @@ namespace BardSongTracker.Openers
         private readonly object gate = new();
 
         private JobOpener? opener;
+        private OpenerStep[] steps = [];
         private uint jobId;
+        private string variantId = "standard";
+        private bool countTinctures = true;
         private int index;
         private int hits;
         private int misses;
@@ -79,16 +83,21 @@ namespace BardSongTracker.Openers
             sendAction?.Dispose();
         }
 
-        public void Tick(IPlayerCharacter? player)
+        public void Tick(IPlayerCharacter? player, Configuration configuration)
         {
             var nextJob = player?.ClassJob.RowId ?? 0;
+            var nextVariant = configuration.OpenerVariantFor(nextJob);
+            var nextPots = configuration.CountOpenerTinctures;
             var inCombat = player != null && player.StatusFlags.HasFlag(StatusFlags.InCombat);
             lock (gate)
             {
-                if (nextJob != jobId)
+                if (nextJob != jobId || nextVariant != variantId || nextPots != countTinctures)
                 {
                     jobId = nextJob;
-                    opener = OpenerCatalog.ForJob(nextJob);
+                    variantId = nextVariant;
+                    countTinctures = nextPots;
+                    opener = OpenerCatalog.ForVariant(nextJob, nextVariant);
+                    steps = ShownSteps(opener, nextPots);
                     ClearScore();
                 }
 
@@ -115,12 +124,11 @@ namespace BardSongTracker.Openers
         {
             lock (gate)
             {
-                var step = opener != null && index >= 0 && index < opener.Steps.Length
-                    ? opener.Steps[index]
-                    : default;
+                var step = index >= 0 && index < steps.Length ? steps[index] : default;
                 return new OpenerScore
                 {
                     Opener = opener,
+                    Steps = steps,
                     Index = index,
                     Hits = hits,
                     Misses = misses,
@@ -162,7 +170,7 @@ namespace BardSongTracker.Openers
             var now = Environment.TickCount64;
             lock (gate)
             {
-                if (opener == null || index >= opener.Steps.Length)
+                if (opener == null || index >= steps.Length)
                     return;
                 if (actionId == lastAction && type == lastType && now - lastTick < 80)
                     return;
@@ -170,7 +178,7 @@ namespace BardSongTracker.Openers
                 lastType = type;
                 lastTick = now;
 
-                var step = opener.Steps[index];
+                var step = steps[index];
                 if (Matches(step, type, actionId))
                 {
                     Advance();
@@ -178,9 +186,9 @@ namespace BardSongTracker.Openers
                 }
 
                 var look = index;
-                while (look < opener.Steps.Length && Optional(opener.Steps[look]) && !Matches(opener.Steps[look], type, actionId))
+                while (look < steps.Length && Optional(steps[look]) && !Matches(steps[look], type, actionId))
                     look++;
-                if (look != index && look < opener.Steps.Length && Matches(opener.Steps[look], type, actionId))
+                if (look != index && look < steps.Length && Matches(steps[look], type, actionId))
                 {
                     index = look;
                     Advance();
@@ -251,12 +259,25 @@ namespace BardSongTracker.Openers
             return false;
         }
 
-        private static bool Optional(OpenerStep step)
+        private static OpenerStep[] ShownSteps(JobOpener? source, bool countTinctures)
         {
-            if (step.Kind == StepKind.Potion)
-                return true;
-            return step.Ids.Length == 1 && step.Ids[0] == Peloton;
+            if (source == null)
+                return [];
+            if (countTinctures)
+                return source.Steps;
+
+            var kept = new List<OpenerStep>(source.Steps.Length);
+            foreach (var step in source.Steps)
+            {
+                if (step.Kind != StepKind.Potion)
+                    kept.Add(step);
+            }
+
+            return kept.ToArray();
         }
+
+        private static bool Optional(OpenerStep step) =>
+            step.Ids.Length == 1 && step.Ids[0] == Peloton;
 
         private uint ShownIcon(OpenerStep step)
         {
@@ -330,6 +351,7 @@ namespace BardSongTracker.Openers
     internal sealed class OpenerScore
     {
         public JobOpener? Opener { get; init; }
+        public OpenerStep[] Steps { get; init; } = [];
         public int Index { get; init; }
         public int Hits { get; init; }
         public int Misses { get; init; }

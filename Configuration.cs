@@ -1,3 +1,4 @@
+using BardSongTracker.Openers;
 using Dalamud.Configuration;
 using Dalamud.Plugin;
 using System;
@@ -51,6 +52,17 @@ namespace BardSongTracker
         public float OpenerScale { get; set; } = 1f;
 
         /// <summary>
+        /// When true, the opener strip includes the tincture and it has to be pressed.
+        /// When false, potion steps are left out and using one is ignored.
+        /// </summary>
+        public bool CountOpenerTinctures { get; set; } = true;
+
+        /// <summary>
+        /// Opener variant id per job abbreviation. Missing means the standard opener.
+        /// </summary>
+        public Dictionary<string, string> OpenerVariant { get; set; } = new();
+
+        /// <summary>
         /// Virtual key code for each ninjutsu id. Zero means the jutsu has no key.
         /// </summary>
         public Dictionary<string, int> NinjaMudraKey { get; set; } = new();
@@ -77,6 +89,28 @@ namespace BardSongTracker
         public void Save()
         {
             this.PluginInterface!.SavePluginConfig(this);
+        }
+
+        public string OpenerVariantFor(uint jobId)
+        {
+            var opener = OpenerCatalog.ForJob(jobId);
+            if (opener == null)
+                return "standard";
+            if (OpenerVariant != null &&
+                OpenerVariant.TryGetValue(opener.Abbreviation, out var id) &&
+                OpenerCatalog.HasVariant(jobId, id))
+                return id;
+            return "standard";
+        }
+
+        public void SetOpenerVariant(string abbreviation, string id)
+        {
+            OpenerVariant ??= new Dictionary<string, string>();
+            if (string.IsNullOrEmpty(id) || id == "standard")
+                OpenerVariant.Remove(abbreviation);
+            else
+                OpenerVariant[abbreviation] = id;
+            Save();
         }
 
         public int MudraKey(string jutsuId)
