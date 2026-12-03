@@ -787,7 +787,7 @@ namespace BardSongTracker.Windows
         private void DrawNinja()
         {
             Checkbox("Enable ninjutsu keys and hotbar icons", configuration.NinjaMudraKeys, value => configuration.NinjaMudraKeys = value);
-            ImGui.TextWrapped("Drag a skill icon onto a hotbar slot, or press its key. Either one sends the mudras in the official order, and Ninjutsu follows only after each mudra is accepted. This runs only while you are a Ninja. It stays quiet while you are typing, and it will not start if a mudra or Ten Chi Jin is already active. Goka Mekkyaku and Hyosho Ranryu press Kassatsu first when that buff is down.");
+            ImGui.TextWrapped("Drag a skill icon onto a hotbar slot, or press its key. Either one sends only the mudras, in the official order. You press Ninjutsu yourself. This runs only while you are a Ninja. It stays quiet while you are typing, and it will not start if a mudra or Ten Chi Jin is already active. Goka Mekkyaku and Hyosho Ranryu press Kassatsu first when that buff is down.");
             if (!string.IsNullOrEmpty(mudra?.ActiveName))
                 ImGui.TextDisabled("Casting " + mudra.ActiveName + ".");
             if (ninjaPlaceNote.Length > 0)

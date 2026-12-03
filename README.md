@@ -9,7 +9,7 @@ The menu has five tabs:
 - **Logs** — ACT or IINACT network log folder, and the FF Logs API client used for the parse curve
 - **Bard** — thresholds for Mage's Ballad, Army's Paeon, and The Wanderer's Minuet
 - **DoTs** — role and job filters, search, and a toggle for each skill
-- **Ninja** — one key per ninjutsu. Drag the skill icon from this tab onto a hotbar slot. The key or the icon sends the mudras in the official order, then Ninjutsu
+- **Ninja** — one key per ninjutsu. Drag the skill icon from this tab onto a hotbar slot. The key or the icon sends only the mudras. You press Ninjutsu yourself
 
 In combat, only your current job is tracked. Enemy effects are read from your current target. Doton, Salted Earth, and Slipstream use the ground-effect timer on you.
 
@@ -25,11 +25,11 @@ The damage meter tails the newest `Network_*.log`. An empty Logs tab uses the us
 
 ## Ninja mudras
 
-The Ninja tab binds a key to each ninjutsu. Pressing it performs the mudras in the order published in the job guide, then presses Ninjutsu. Raiton is Ten, then Chi. Katon is Chi, then Ten. Hyoton is Ten, then Jin. The three-mudra jutsu follow the same guide: Huton ends on Ten, Doton ends on Chi, and Suiton ends on Jin. Goka Mekkyaku and Hyosho Ranryu use the Katon and Hyoton orders and press Kassatsu first when that buff is not already up.
+The Ninja tab binds a key to each ninjutsu. Pressing it performs only the mudras, in the order published in the job guide. You press Ninjutsu yourself. Raiton is Ten, then Chi. Katon is Chi, then Ten. Hyoton is Ten, then Jin. The three-mudra jutsu follow the same guide: Huton ends on Ten, Doton ends on Chi, and Suiton ends on Jin. Goka Mekkyaku and Hyosho Ranryu use the Katon and Hyoton orders and press Kassatsu first when that buff is not already up.
 
-Drag the skill icon from the Ninja tab onto a hotbar slot while you are a Ninja. The icon that lands is that skill's own icon, and it stays lit. Pressing it runs the same mudra order as the key.
+Drag the skill icon from the Ninja tab onto a hotbar slot while you are a Ninja. The icon that lands is that skill's own icon, and it stays lit. Pressing it runs the same mudras as the key, and does not press Ninjutsu.
 
-The sequence runs only while the current job is Ninja. It does not start while chat or another text box is open, while a mudra is already held, or during Ten Chi Jin. If a mudra is not accepted, the rest of the sequence stops, so Ninjutsu is not fired on the wrong combination. Damage, the clock, and the parse are unchanged.
+The sequence runs only while the current job is Ninja. It does not start while chat or another text box is open, while a mudra is already held, or during Ten Chi Jin. If a mudra is not accepted, the rest of the sequence stops. Damage, the clock, and the parse are unchanged.
 
 ## Install from Dalamud, without compiling
 

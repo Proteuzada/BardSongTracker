@@ -75,7 +75,6 @@ namespace BardSongTracker.Ninja
                 names.Add("Kassatsu");
             foreach (var mudra in jutsu.Mudras)
                 names.Add(Name(mudra));
-            names.Add("Ninjutsu");
             return string.Join("  →  ", names);
         }
 

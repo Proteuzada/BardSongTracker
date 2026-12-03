@@ -13,8 +13,8 @@ using System.Numerics;
 namespace BardSongTracker.Ninja
 {
     /// <summary>
-    /// One key runs one ninjutsu. The mudras go out in the official order,
-    /// and Ninjutsu is pressed only after each of them was accepted.
+    /// One key runs one ninjutsu. The mudras go out in the official order.
+    /// Ninjutsu is left for the player to press.
     /// </summary>
     public sealed unsafe class MudraCaster
     {
@@ -105,7 +105,6 @@ namespace BardSongTracker.Ninja
             if (jutsu.NeedsKassatsu && !HasStatus(player, MudraTable.KassatsuStatus))
                 steps.Add(MudraTable.Kassatsu);
             steps.AddRange(jutsu.Mudras);
-            steps.Add(MudraTable.Ninjutsu);
             index = 0;
             sawLock = false;
             nextGap = 0;
