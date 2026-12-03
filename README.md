@@ -2,7 +2,7 @@
 
 Dalamud plugin that tracks Bard songs and damage-over-time effects for tanks, healers, and DPS. The overlay shows the time remaining, and a sound plays when an effect reaches the alert threshold. In-game command: `/bst`.
 
-The menu has five tabs:
+The menu has seven tabs:
 
 - **General** — song and DoT overlay, volume, and sound test
 - **Meter** — damage meter window, and which columns to show
@@ -10,6 +10,7 @@ The menu has five tabs:
 - **Bard** — thresholds for Mage's Ballad, Army's Paeon, and The Wanderer's Minuet
 - **DoTs** — role and job filters, search, and a toggle for each skill
 - **Ninja** — one key per ninjutsu. Drag the skill icon from this tab onto a hotbar slot. The key or the icon sends only the mudras. You press Ninjutsu yourself
+- **Openers** — the standard opener for the job you are on, with icons, hits, and misses
 
 In combat, only your current job is tracked. Enemy effects are read from your current target. Doton, Salted Earth, and Slipstream use the ground-effect timer on you.
 
@@ -30,6 +31,10 @@ The Ninja tab binds a key to each ninjutsu. Pressing it performs only the mudras
 Drag the skill icon from the Ninja tab onto a hotbar slot while you are a Ninja. The icon that lands is that skill's own icon, and it stays lit. Pressing it runs the same mudras as the key, and does not press Ninjutsu.
 
 The sequence runs only while the current job is Ninja. It does not start while chat or another text box is open, while a mudra is already held, or during Ten Chi Jin. If a mudra is not accepted, the rest of the sequence stops. Damage, the clock, and the parse are unchanged.
+
+## Opener practice
+
+The Openers tab shows the standard single-target opener for the job you are playing. The strip sits near the bottom of the screen. The current action is highlighted, and its name is under the icons. A correct press turns that icon green and advances. A different weaponskill, spell, or ability counts as a miss and leaves the highlight where it is, so you can try that step again. A tincture or Peloton can be skipped. Dance steps follow the steps the game rolled. The score clears a moment after combat ends. Reset starts the same opener over. Drag the strip to move it. Strip scale is on the Openers tab.
 
 ## Install from Dalamud, without compiling
 

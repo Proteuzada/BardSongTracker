@@ -6,6 +6,7 @@ using Dalamud.Plugin;
 using Dalamud.Plugin.Services;
 using Dalamud.Interface.Windowing;
 using BardSongTracker.Ninja;
+using BardSongTracker.Openers;
 using BardSongTracker.Parse;
 using BardSongTracker.Windows;
 using System;
@@ -42,6 +43,8 @@ namespace BardSongTracker
         private DotTracker DotTracker { get; init; }
         private SoundAlert SoundAlert { get; init; }
         private MudraCaster Mudra { get; init; }
+        private OpenerPractice Openers { get; init; }
+        private OpenerOverlayWindow OpenerOverlay { get; init; }
 
         public Plugin(
             IDalamudPluginInterface pluginInterface,
@@ -82,6 +85,7 @@ namespace BardSongTracker
             var mudraCheck = MudraTable.SelfCheck();
             if (mudraCheck != null)
                 PluginLog.Error("Ninja mudra table failed self-check: " + mudraCheck);
+            Openers = new OpenerPractice(gameInterop, DataManager, JobGauges, PluginLog);
 
             ActLog = new ActLogFollower();
             ActLog.Configure(Configuration.ShowParseOverlay, Configuration.PullIdleSeconds, Configuration.ActLogDirectory);
@@ -100,17 +104,20 @@ namespace BardSongTracker
                 () => Rankings.ClientLine,
                 TextureProvider,
                 DataManager,
-                Mudra);
+                Mudra,
+                Openers);
             OverlayWindow = new OverlayWindow(Configuration, SongTracker, DotTracker);
             ParseOverlay = new ParseOverlayWindow(Configuration, ActLog, TextureProvider, () => Rankings.ClientState, () => Rankings.MeterLink);
+            OpenerOverlay = new OpenerOverlayWindow(Configuration, Openers, TextureProvider, DataManager);
 
             WindowSystem.AddWindow(ConfigWindow);
             WindowSystem.AddWindow(OverlayWindow);
             WindowSystem.AddWindow(ParseOverlay);
+            WindowSystem.AddWindow(OpenerOverlay);
 
             CommandManager.AddHandler("/bst", new CommandInfo(OnCommand)
             {
-                HelpMessage = "Open the BardSongTracker menu (songs, DoTs, parse, and ninja mudras)."
+                HelpMessage = "Open the BardSongTracker menu (songs, DoTs, parse, ninja mudras, and openers)."
             });
 
             PluginInterface.UiBuilder.Draw += DrawUI;
@@ -148,6 +155,7 @@ namespace BardSongTracker
                 Mudra.HotkeysSuspended = ConfigWindow.IsCapturingMudraKey;
                 var localPlayer = ObjectTable.LocalPlayer;
                 Mudra.Tick(localPlayer, Configuration);
+                Openers.Tick(localPlayer);
                 if (localPlayer == null)
                 {
                     SongTracker.Update(null);
@@ -215,6 +223,7 @@ namespace BardSongTracker
             ActLog.Dispose();
             SoundAlert.Dispose();
             Mudra.Dispose();
+            Openers.Dispose();
 
             PluginLog.Info("BardSongTracker unloaded.");
         }

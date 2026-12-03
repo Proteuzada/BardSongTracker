@@ -5,6 +5,7 @@ using Dalamud.Game.ClientState.Keys;
 using Dalamud.Interface.Textures;
 using Dalamud.Plugin.Services;
 using BardSongTracker.Ninja;
+using BardSongTracker.Openers;
 using BardSongTracker.Parse;
 using ActionRow = Lumina.Excel.Sheets.Action;
 using System;
@@ -30,6 +31,7 @@ namespace BardSongTracker.Windows
         private readonly ITextureProvider? textures;
         private readonly IDataManager? data;
         private readonly MudraCaster? mudra;
+        private readonly OpenerPractice? openers;
         private string? capturingMudra;
         private string ninjaPlaceNote = "";
         private uint draggingAction;
@@ -47,7 +49,7 @@ namespace BardSongTracker.Windows
         private bool fflogsReady;
         private bool hideJobsWithoutDots;
 
-        public ConfigWindow(
+        internal ConfigWindow(
             Configuration configuration,
             SongTracker songTracker,
             DotTracker dotTracker,
@@ -59,7 +61,8 @@ namespace BardSongTracker.Windows
             Func<string>? clientLine = null,
             ITextureProvider? textures = null,
             IDataManager? data = null,
-            MudraCaster? mudra = null) : base("Bard Song Tracker")
+            MudraCaster? mudra = null,
+            OpenerPractice? openers = null) : base("Bard Song Tracker")
         {
             this.Size = new Vector2(920, 760);
             this.SizeCondition = ImGuiCond.FirstUseEver;
@@ -81,6 +84,7 @@ namespace BardSongTracker.Windows
             this.textures = textures;
             this.data = data;
             this.mudra = mudra;
+            this.openers = openers;
         }
 
         public bool IsCapturingMudraKey => capturingMudra != null;
@@ -142,6 +146,13 @@ namespace BardSongTracker.Windows
             {
                 ImGui.Spacing();
                 DrawNinja();
+                ImGui.EndTabItem();
+            }
+
+            if (ImGui.BeginTabItem("Openers"))
+            {
+                ImGui.Spacing();
+                DrawOpeners();
                 ImGui.EndTabItem();
             }
 
@@ -782,6 +793,59 @@ namespace BardSongTracker.Windows
                 ImGui.TextColored(new Vector4(1f, 0.78f, 0.45f, 1f), $"Using {resolved}. No Network logs there yet.");
             else
                 ImGui.TextDisabled($"Using {resolved}. {count} network log{(count == 1 ? "" : "s")}.");
+        }
+
+        private void DrawOpeners()
+        {
+            Checkbox("Show the opener practice strip", configuration.ShowOpenerOverlay, value => configuration.ShowOpenerOverlay = value);
+            ImGui.TextWrapped("The strip follows your current job. Press the highlighted action. A correct press turns the icon green and moves on. A different combat action counts as a miss and stays on that step. A tincture or Peloton can be skipped. The score clears a moment after combat ends, or when you press Reset.");
+            ImGui.Spacing();
+            var scale = configuration.OpenerScale;
+            LabeledSlider("Strip scale", "##opener-scale", ref scale, 0.7f, 2.2f, "%.1f", value =>
+            {
+                configuration.OpenerScale = value;
+                configuration.Save();
+            });
+            ImGui.Spacing();
+
+            var score = openers?.Copy();
+            var opener = score?.Opener;
+            if (opener == null)
+            {
+                ImGui.TextDisabled("Switch to a combat job. This job has no opener.");
+                return;
+            }
+
+            var done = score!.Index >= opener.Steps.Length;
+            ImGui.Text(opener.JobName + " — " + opener.Title);
+            ImGui.TextColored(
+                score.Misses == 0 ? new Vector4(0.55f, 0.9f, 0.62f, 1f) : new Vector4(1f, 0.72f, 0.45f, 1f),
+                done
+                    ? $"Opener complete. Hits {score.Hits}. Misses {score.Misses}."
+                    : $"Step {score.Index + 1} of {opener.Steps.Length}: {opener.Steps[score.Index].Name}. Hits {score.Hits}. Misses {score.Misses}.");
+            if (score.Listening == false)
+                ImGui.TextDisabled("Action reading is not available in this client, so the strip can be read but not scored.");
+            ImGui.Spacing();
+            if (ImGui.Button("Reset opener"))
+                openers!.Reset();
+
+            ImGui.Spacing();
+            if (ImGui.BeginChild("bst-opener-order", new Vector2(0f, 0f), false))
+            {
+                for (var i = 0; i < opener.Steps.Length; i++)
+                {
+                    var step = opener.Steps[i];
+                    var line = $"{i + 1}. {step.Name}";
+                    if (i < score.Index)
+                        ImGui.TextColored(new Vector4(0.55f, 0.9f, 0.62f, 1f), line);
+                    else if (i == score.Index && !done)
+                        ImGui.Text(line);
+                    else
+                        ImGui.TextDisabled(line);
+                }
+            }
+
+            ImGui.EndChild();
         }
 
         private void DrawNinja()

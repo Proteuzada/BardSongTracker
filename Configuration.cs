@@ -47,6 +47,9 @@ namespace BardSongTracker
 
         public bool NinjaMudraKeys { get; set; } = true;
 
+        public bool ShowOpenerOverlay { get; set; } = true;
+        public float OpenerScale { get; set; } = 1f;
+
         /// <summary>
         /// Virtual key code for each ninjutsu id. Zero means the jutsu has no key.
         /// </summary>
