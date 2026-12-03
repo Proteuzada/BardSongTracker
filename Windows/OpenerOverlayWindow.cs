@@ -58,6 +58,15 @@ namespace BardSongTracker.Windows
         public override void Draw()
         {
             var score = practice.Copy();
+            if (score.Burst)
+            {
+                if (score.BurstOpen)
+                    DrawBurst(score);
+                else
+                    DrawCountdown(score);
+                return;
+            }
+
             var opener = score.Opener;
             var steps = score.Steps;
             if (opener == null || steps.Length == 0)
@@ -165,6 +174,82 @@ namespace BardSongTracker.Windows
                 ImGui.SetCursorScreenPos(origin + new Vector2(pad, height - pad - ImGui.GetTextLineHeight()));
                 ImGui.TextDisabled("Action reading is not available in this client.");
             }
+        }
+
+        private void DrawCountdown(OpenerScore score)
+        {
+            var title = score.BurstTitle.Length == 0
+                ? "Burst"
+                : score.BurstTitle + " in " + score.BurstCountdown;
+            var names = BurstNames(score);
+            var pad = 10f;
+            var width = Math.Max(ImGui.CalcTextSize(title).X, ImGui.CalcTextSize(names).X) + pad * 2f;
+            var height = pad + ImGui.GetTextLineHeight() * (names.Length == 0 ? 1 : 2) + (names.Length == 0 ? 0 : 2f) + pad;
+            var origin = ImGui.GetCursorScreenPos();
+            var drawList = ImGui.GetWindowDrawList();
+            var max = origin + new Vector2(width, height);
+            drawList.AddRectFilled(origin, max, ImGui.ColorConvertFloat4ToU32(new Vector4(0.04f, 0.05f, 0.07f, 0.72f)), 8f);
+            drawList.AddText(origin + new Vector2(pad, pad), ImGui.ColorConvertFloat4ToU32(new Vector4(0.78f, 0.88f, 1f, 1f)), title);
+            if (names.Length > 0)
+                drawList.AddText(origin + new Vector2(pad, pad + ImGui.GetTextLineHeight() + 2f), ImGui.ColorConvertFloat4ToU32(new Vector4(0.75f, 0.75f, 0.78f, 1f)), names);
+            ImGui.Dummy(new Vector2(width, height));
+        }
+
+        private void DrawBurst(OpenerScore score)
+        {
+            var steps = score.BurstSteps;
+            if (steps.Length == 0)
+            {
+                DrawCountdown(score);
+                return;
+            }
+
+            var scale = Math.Clamp(configuration.OpenerScale, 0.7f, 2.2f);
+            var icon = 42f * scale;
+            var gap = 6f * scale;
+            var title = score.BurstTitle + " cooldowns";
+            var names = BurstNames(score);
+            var pad = 12f;
+            var rowWidth = steps.Length * icon + Math.Max(0, steps.Length - 1) * gap;
+            var textWidth = Math.Max(ImGui.CalcTextSize(title).X, ImGui.CalcTextSize(names).X);
+            var width = Math.Max(rowWidth, textWidth) + pad * 2f;
+            var height = pad + ImGui.GetTextLineHeight() + 8f + icon + 8f + ImGui.GetTextLineHeight() + pad;
+            var origin = ImGui.GetCursorScreenPos();
+            var drawList = ImGui.GetWindowDrawList();
+            var max = origin + new Vector2(width, height);
+            drawList.AddRectFilled(origin, max, ImGui.ColorConvertFloat4ToU32(new Vector4(0.04f, 0.05f, 0.07f, 0.88f)), 8f);
+            drawList.AddRect(origin, max, ImGui.ColorConvertFloat4ToU32(new Vector4(1f, 1f, 1f, 0.12f)), 8f);
+            drawList.AddText(origin + new Vector2(pad, pad), ImGui.ColorConvertFloat4ToU32(new Vector4(0.78f, 0.88f, 1f, 1f)), title);
+
+            var row = origin + new Vector2(pad, pad + ImGui.GetTextLineHeight() + 8f);
+            for (var i = 0; i < steps.Length; i++)
+            {
+                var done = i < score.BurstDone.Length && score.BurstDone[i];
+                var slot = row + new Vector2(i * (icon + gap), 0f);
+                DrawIcon(drawList, slot, icon, steps[i].IconAction);
+                var border = done
+                    ? new Vector4(0.35f, 0.82f, 0.45f, 1f)
+                    : new Vector4(0.95f, 0.82f, 0.35f, 1f);
+                drawList.AddRect(slot, slot + new Vector2(icon, icon), ImGui.ColorConvertFloat4ToU32(border), 4f, ImDrawFlags.RoundCornersAll, done ? 1.5f : 2.5f);
+                if (done)
+                    drawList.AddRectFilled(slot, slot + new Vector2(icon, icon), ImGui.ColorConvertFloat4ToU32(new Vector4(0.15f, 0.45f, 0.22f, 0.28f)), 4f);
+            }
+
+            drawList.AddText(row + new Vector2(0f, icon + 8f), ImGui.ColorConvertFloat4ToU32(new Vector4(0.94f, 0.94f, 0.96f, 1f)), names);
+            ImGui.Dummy(new Vector2(width, height));
+        }
+
+        private static string BurstNames(OpenerScore score)
+        {
+            var names = new System.Collections.Generic.List<string>();
+            for (var i = 0; i < score.BurstSteps.Length; i++)
+            {
+                if (i < score.BurstDone.Length && score.BurstDone[i])
+                    continue;
+                names.Add(score.BurstSteps[i].Name);
+            }
+
+            return names.Count == 0 ? "Window clear" : string.Join("  ·  ", names);
         }
 
         private void DrawIcon(ImDrawListPtr drawList, Vector2 slot, float size, uint iconAction)

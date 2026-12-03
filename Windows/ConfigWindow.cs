@@ -799,7 +799,8 @@ namespace BardSongTracker.Windows
         {
             Checkbox("Show the opener practice strip", configuration.ShowOpenerOverlay, value => configuration.ShowOpenerOverlay = value);
             Checkbox("Count tinctures", configuration.CountOpenerTinctures, value => configuration.CountOpenerTinctures = value);
-            ImGui.TextWrapped("The strip follows your current job. Press the highlighted action. A correct press turns the icon green and moves on. A different combat action counts as a miss and stays on that step. Count tinctures keeps the potion in the opener, and it has to be pressed. Turn it off and the tincture is left out. Peloton can still be skipped. The score clears a moment after combat ends, or when you press Reset.");
+            Checkbox("Guide the 30s and 60s", configuration.GuideBursts, value => configuration.GuideBursts = value);
+            ImGui.TextWrapped("The strip follows your current job. Press the highlighted action. A correct press turns the icon green and moves on. A different combat action counts as a miss and stays on that step. Count tinctures keeps the potion in the opener, and it has to be pressed. Turn it off and the tincture is left out. Peloton can still be skipped. Guide the 30s and 60s leaves a one-line countdown during the pull and opens only the cooldown icons about eight seconds before each mark. Filler weaponskills are ignored. Reset during combat starts that clock over after a downtime. The score clears a moment after combat ends, or when you press Reset.");
             ImGui.Spacing();
             var scale = configuration.OpenerScale;
             LabeledSlider("Strip scale", "##opener-scale", ref scale, 0.7f, 2.2f, "%.1f", value =>

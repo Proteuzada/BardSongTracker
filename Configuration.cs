@@ -58,6 +58,11 @@ namespace BardSongTracker
         public bool CountOpenerTinctures { get; set; } = true;
 
         /// <summary>
+        /// After the opener, the strip counts down to the 30s and 60s cooldown windows.
+        /// </summary>
+        public bool GuideBursts { get; set; } = true;
+
+        /// <summary>
         /// Opener variant id per job abbreviation. Missing means the standard opener.
         /// </summary>
         public Dictionary<string, string> OpenerVariant { get; set; } = new();
