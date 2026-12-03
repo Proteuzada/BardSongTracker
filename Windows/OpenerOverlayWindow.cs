@@ -80,10 +80,11 @@ namespace BardSongTracker.Windows
             var potLabel = configuration.CountOpenerTinctures ? "Tincture" : "No tincture";
             var potWidth = ImGui.CalcTextSize(potLabel).X + 16f;
             var resetWidth = ImGui.CalcTextSize("Reset").X + 16f;
+            var rotationWidth = ImGui.CalcTextSize("Rotation").X + 16f;
 
             var pad = 12f;
             var textWidth = Math.Max(
-                ImGui.CalcTextSize(title).X + 12f + potWidth + resetWidth,
+                ImGui.CalcTextSize(title).X + 18f + rotationWidth + potWidth + resetWidth,
                 Math.Max(ImGui.CalcTextSize(name).X, ImGui.CalcTextSize(scoreLine).X));
             var width = Math.Max(rowWidth, textWidth) + pad * 2f;
             var height = pad + ImGui.GetTextLineHeight() * 2f + 8f + icon + 8f + ImGui.GetTextLineHeight() + pad;
@@ -127,7 +128,23 @@ namespace BardSongTracker.Windows
             drawList.AddText(cursor, ImGui.ColorConvertFloat4ToU32(nameColor), name);
 
             ImGui.Dummy(new Vector2(width, height));
-            ImGui.SetCursorScreenPos(origin + new Vector2(width - pad - resetWidth - 6f - potWidth, pad));
+            ImGui.SetCursorScreenPos(origin + new Vector2(width - pad - resetWidth - 6f - potWidth - 6f - rotationWidth, pad));
+            if (ImGui.SmallButton("Rotation"))
+                ImGui.OpenPopup("bst-rotation");
+            if (ImGui.BeginPopup("bst-rotation"))
+            {
+                var currentId = configuration.OpenerVariantFor(opener.JobId);
+                foreach (var choice in OpenerCatalog.Rotations)
+                {
+                    var available = choice.Id == "standard" || OpenerCatalog.HasVariant(opener.JobId, choice.Id);
+                    if (ImGui.MenuItem(choice.Label, "", available && currentId == choice.Id, available) && available)
+                        configuration.SetOpenerVariant(opener.Abbreviation, choice.Id);
+                }
+
+                ImGui.EndPopup();
+            }
+
+            ImGui.SameLine(0f, 6f);
             var potOn = configuration.CountOpenerTinctures;
             if (potOn)
                 ImGui.PushStyleColor(ImGuiCol.Button, new Vector4(0.22f, 0.42f, 0.26f, 1f));

@@ -817,25 +817,21 @@ namespace BardSongTracker.Windows
                 return;
             }
 
-            var variants = OpenerCatalog.Variants(opener.JobId);
-            if (variants.Length > 1)
+            ImGui.Text("Ultimate rotation");
+            var currentId = configuration.OpenerVariantFor(opener.JobId);
+            foreach (var choice in OpenerCatalog.Rotations)
             {
-                var labels = new string[variants.Length];
-                var selected = 0;
-                var currentId = configuration.OpenerVariantFor(opener.JobId);
-                for (var i = 0; i < variants.Length; i++)
+                var available = choice.Id == "standard" || OpenerCatalog.HasVariant(opener.JobId, choice.Id);
+                if (!available)
+                    ImGui.BeginDisabled();
+                if (ImGui.RadioButton(choice.Label, available && currentId == choice.Id) && available)
+                    configuration.SetOpenerVariant(opener.Abbreviation, choice.Id);
+                if (!available)
                 {
-                    labels[i] = OpenerCatalog.VariantLabel(variants[i]);
-                    if (variants[i].Id == currentId)
-                        selected = i;
+                    ImGui.EndDisabled();
+                    ImGui.SameLine();
+                    ImGui.TextDisabled("Uses the standard opener.");
                 }
-
-                if (ImGui.Combo("Opener", ref selected, labels, labels.Length))
-                    configuration.SetOpenerVariant(opener.Abbreviation, variants[selected].Id);
-            }
-            else
-            {
-                ImGui.TextDisabled("This job has no separate opener for Futures Rewritten or Dancing Mad.");
             }
 
             ImGui.Spacing();

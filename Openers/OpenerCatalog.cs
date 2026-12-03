@@ -918,6 +918,25 @@ namespace BardSongTracker.Openers
         public static string VariantLabel(JobOpener opener) =>
             opener.Id == "standard" ? "Standard" : opener.Title;
 
+        public static readonly RotationChoice[] Rotations =
+        {
+            new("standard", "Standard"),
+            new("fru", "Futures Rewritten"),
+            new("dmu", "Dancing Mad"),
+        };
+
+        internal readonly struct RotationChoice
+        {
+            public RotationChoice(string id, string label)
+            {
+                Id = id;
+                Label = label;
+            }
+
+            public string Id { get; }
+            public string Label { get; }
+        }
+
         private static int Rank(string id) => id switch
         {
             "standard" => 0,

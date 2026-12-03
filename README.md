@@ -10,7 +10,7 @@ The menu has seven tabs:
 - **Bard** — thresholds for Mage's Ballad, Army's Paeon, and The Wanderer's Minuet
 - **DoTs** — role and job filters, search, and a toggle for each skill
 - **Ninja** — one key per ninjutsu. Drag the skill icon from this tab onto a hotbar slot. The key or the icon sends only the mudras. You press Ninjutsu yourself
-- **Openers** — the opener for the job you are on, with icons, hits, and misses. Count tinctures is optional, and Dragoon, Monk, Samurai, Reaper, and Viper can switch to a Futures Rewritten or Dancing Mad opener
+- **Openers** — the opener for the job you are on, with icons, hits, and misses. Count tinctures is optional. Ultimate rotation picks Standard, Futures Rewritten, or Dancing Mad
 
 In combat, only your current job is tracked. Enemy effects are read from your current target. Doton, Salted Earth, and Slipstream use the ground-effect timer on you.
 
@@ -34,7 +34,7 @@ The sequence runs only while the current job is Ninja. It does not start while c
 
 ## Opener practice
 
-The Openers tab shows the single-target opener for the job you are playing. The strip sits near the bottom of the screen. The current action is highlighted, and its name is under the icons. A correct press turns that icon green and advances. A different weaponskill, spell, or ability counts as a miss and leaves the highlight where it is, so you can try that step again. Count tinctures, on the tab and on the strip, keeps the potion in the sequence and requires that press. Turn it off and the tincture disappears from the strip. Peloton can still be skipped. Dragoon, Monk, Samurai, Reaper, and Viper have a separate Futures Rewritten or Dancing Mad opener on the Opener list. The other jobs keep the standard opener. Hyosho Ranryu accepts either Chi then Jin, or Ten then Jin, including the Kassatsu mudra buttons. Dance steps follow the steps the game rolled. The score clears a moment after combat ends, and also when you change the tincture option or the opener. Reset starts the same opener over. Drag the strip to move it. Strip scale is on the Openers tab.
+The Openers tab shows the single-target opener for the job you are playing. The strip sits near the bottom of the screen. The current action is highlighted, and its name is under the icons. A correct press turns that icon green and advances. A different weaponskill, spell, or ability counts as a miss and leaves the highlight where it is, so you can try that step again. Count tinctures, on the tab and on the strip, keeps the potion in the sequence and requires that press. Turn it off and the tincture disappears from the strip. Peloton can still be skipped. Ultimate rotation, on the Openers tab and on the Rotation menu of the strip, switches the sequence. Futures Rewritten and Dancing Mad have their own opener for Dragoon, Monk, Samurai, Reaper, and Viper. On every other job those entries stay in the menu and use the standard opener. Hyosho Ranryu accepts either Chi then Jin, or Ten then Jin, including the Kassatsu mudra buttons. Dance steps follow the steps the game rolled. The score clears a moment after combat ends, and also when you change the tincture option or the opener. Reset starts the same opener over. Drag the strip to move it. Strip scale is on the Openers tab.
 
 ## Install from Dalamud, without compiling
 
