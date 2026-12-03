@@ -321,7 +321,7 @@ namespace BardSongTracker.Openers
                 new(StepKind.Action, "Phantom Kamaitachi", 25774u, 25774u),
                 new(StepKind.Action, "Armor Crush", 3563u, 3563u),
                 new(StepKind.Action, "Kunais Bane", 36958u, 36958u),
-                new(StepKind.Action, "Chi", 2261u, 18806u, 2261u),
+                new(StepKind.Action, "Chi / Ten", 2261u, 18806u, 2261u, 18805u, 2259u),
                 new(StepKind.Action, "Jin", 2263u, 18807u, 2263u),
                 new(StepKind.Action, "Hyosho Ranryu", 16492u, 16492u),
                 new(StepKind.Action, "Dream Within A Dream", 3566u, 3566u),
